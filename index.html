@@ -4,400 +4,227 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RANKING SORDER BY RIZKI ANANDA</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome untuk Icon Alat Konstruksi -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
-        :root {
-            --bg-body: #FFDE00;
-            --accent: #FF5733;
-            --secondary: #00E5FF;
-            --text-dark: #000000;
-            --white: #ffffff;
-            --border-thick: 3px solid #000000;
-            --shadow-hard: 8px 8px 0px #000000;
-            --shadow-small: 4px 4px 0px #000000;
-            --gold: #FFD700;
-            --silver: #C0C0C0;
-            --bronze: #CD7F32;
-            --duplicate-bg: #fff9c4;
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Space Grotesk', sans-serif;
         }
-
-        * { box-sizing: border-box; }
 
         body {
-            background: var(--bg-body);
-            color: var(--text-dark);
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            margin: 0;
-            padding: 60px 20px;
-        }
-
-        .container { max-width: 1100px; margin: 0 auto; }
-
-        header {
-            text-align: center;
-            margin-bottom: 50px;
-            background: var(--white);
-            padding: 20px;
-            border: var(--border-thick);
-            box-shadow: var(--shadow-hard);
-            transform: rotate(-1deg);
-        }
-
-        h1 { font-size: 2.2rem; font-weight: 800; margin: 0; text-transform: uppercase; }
-
-        .control-panel {
-            background: var(--secondary);
-            border: var(--border-thick);
-            padding: 30px;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            box-shadow: var(--shadow-hard);
-            margin-bottom: 40px;
-        }
-
-        .input-group { display: flex; flex-direction: column; gap: 10px; }
-        
-        button {
-            padding: 14px 24px;
-            border: var(--border-thick);
-            cursor: pointer;
-            font-weight: 800;
-            text-transform: uppercase;
-            box-shadow: var(--shadow-small);
-            transition: 0.1s;
-        }
-
-        button:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0px #000; }
-        .btn-download { background: var(--white); }
-        .btn-proses { background: var(--accent); color: white; }
-        .btn-cetak { background: #000; color: white; }
-
-        /* Tabel Styling */
-        .table-container {
-            background: var(--white);
-            border: var(--border-thick);
-            box-shadow: var(--shadow-hard);
-            margin-bottom: 20px;
-        }
-
-        table { width: 100%; border-collapse: collapse; }
-        th { background: #f0f0f0; padding: 15px; border-bottom: var(--border-thick); text-align: left; }
-        td { padding: 12px 15px; border-bottom: 1px solid #000; font-weight: 600; }
-
-        .rank-circle {
-            width: 35px; height: 35px;
-            display: flex; align-items: center; justify-content: center;
-            border: 2px solid #000; font-weight: 800;
-            background: var(--white); box-shadow: 2px 2px 0px #000;
-        }
-
-        /* Warna Khusus Ranking 1, 2, 3 */
-        .rank-1 .rank-circle { background: var(--gold); }
-        .rank-2 .rank-circle { background: var(--silver); }
-        .rank-3 .rank-circle { background: var(--bronze); }
-
-        /* Penanda Nilai Sama / Duplicate */
-        tr.duplicate-val {
-            background-color: var(--duplicate-bg) !important;
-        }
-        .badge-tie {
-            display: inline-block;
-            font-size: 10px;
-            background: #ff9800;
+            background-color: #FFF500; /* Warna kuning khas neubrutalism */
             color: #000;
-            padding: 2px 6px;
-            border: 1px solid #000;
-            font-weight: 800;
-            margin-left: 8px;
-            border-radius: 3px;
-            box-shadow: 1px 1px 0px #000;
-        }
-
-        input[type="file"] { padding: 10px; border: var(--border-thick); background: var(--white); width: 100%; }
-
-        /* ==================== FITUR BARU: ANIMASI ALERT & LOADING ==================== */
-        .modal-overlay {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.6);
-            display: none;
+            display: flex;
             justify-content: center;
             align-items: center;
-            z-index: 9999;
+            min-height: 100vh;
+            padding: 20px;
         }
 
-        .alert-modal {
-            background: #ff5252;
-            color: #fff;
-            padding: 25px;
-            border: var(--border-thick);
-            box-shadow: var(--shadow-hard);
-            text-align: center;
-            max-width: 400px;
-            width: 90%;
-            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), shake 0.4s ease-in-out;
+        .container {
+            background-color: #FFFFFF;
+            border: 4px solid #000;
+            box-shadow: 8px 8px 0px #000;
+            max-width: 800px;
+            width: 100%;
+            padding: 40px;
+            position: relative;
         }
 
-        .alert-modal h3 { margin-top: 0; font-size: 1.5rem; }
-        .alert-modal button { background: #fff; color: #000; margin-top: 15px; border: var(--border-thick); }
-
-        .loading-modal {
-            background: #fff;
-            padding: 30px 50px;
-            border: var(--border-thick);
-            box-shadow: var(--shadow-hard);
-            text-align: center;
+        /* Header / Top Bar ala Window */
+        .window-header {
             display: flex;
-            flex-direction: column;
+            justify-content: space-between;
             align-items: center;
-            gap: 15px;
+            border-bottom: 4px solid #000;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
         }
 
-        .spinner {
-            width: 50px;
-            height: 50px;
-            border: 6px solid #000;
-            border-top: 6px solid var(--secondary);
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
+        .window-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            background: #000;
+            color: #FFF;
+            padding: 5px 12px;
+            display: inline-block;
         }
 
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-        @keyframes popIn { from { transform: scale(0.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            20%, 60% { transform: translateX(-10px); }
-            40%, 80% { transform: translateX(10px); }
+        .window-dots {
+            display: flex;
+            gap: 8px;
         }
 
-        /* ==================== OPTIMASI PRINT (A4) ==================== */
-        @media print {
-            @page { 
-                size: A4 portrait; 
-                margin: 8mm 10mm; 
-            }
-            body { 
-                background: white !important; 
-                padding: 0 !important; 
-                color: #000;
-            }
-            .control-panel, header, .btn-cetak, .modal-overlay { 
-                display: none !important; 
-            }
-            .container { 
-                width: 100% !important; 
-                max-width: 100% !important; 
-                margin: 0 !important; 
-                padding: 0 !important;
-            }
-            .table-container { 
-                border: 1px solid #000 !important; 
-                box-shadow: none !important; 
-                margin: 0 0 10px 0 !important; 
-                page-break-inside: auto;
-            }
-            .page-break { 
-                page-break-after: always; 
-                display: block; 
-                height: 0; 
-            }
-            table { 
-                width: 100%;
-                page-break-inside: auto; 
-                border-collapse: collapse !important; 
-            }
-            tr { 
-                page-break-inside: avoid !important; 
-                page-break-after: auto; 
-            }
-            th { 
-                padding: 8px !important; 
-                background-color: #f0f0f0 !important;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-                font-size: 12px;
-            }
-            td { 
-                padding: 6px 10px !important; 
-                font-size: 11px !important;
-            }
-            .rank-circle { 
-                width: 26px !important; 
-                height: 26px !important; 
-                font-size: 11px !important;
-                -webkit-print-color-adjust: exact; 
-                print-color-adjust: exact; 
-            }
-            tr.duplicate-val {
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-                background-color: var(--duplicate-bg) !important;
-            }
-            .badge-tie {
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-            }
+        .dot {
+            width: 15px;
+            height: 15px;
+            border: 3px solid #000;
+            background-color: #FF5C5C;
+        }
+        .dot:nth-child(2) { background-color: #FFBD59; }
+        .dot:nth-child(3) { background-color: #4ECDC4; }
+
+        /* Main Content */
+        .content {
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background-color: #FF90BB;
+            display: inline-block;
+            padding: 10px 20px;
+            border: 3px solid #000;
+            box-shadow: 4px 4px 0px #000;
+        }
+
+        p {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 30px;
+        }
+
+        /* Animasi Konstruksi & Gear */
+        .construction-area {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin: 40px 0;
+            background: #E5E5E5;
+            border: 3px solid #000;
+            padding: 20px;
+            box-shadow: 4px 4px 0px #000;
+        }
+
+        .icon-box {
+            font-size: 3.5rem;
+            color: #000;
+        }
+
+        /* Gear Berputar */
+        .gear-container {
+            position: relative;
+            width: 80px;
+            height: 80px;
+        }
+
+        .gear-container i {
+            position: absolute;
+            font-size: 4rem;
+            color: #FF5C5C;
+        }
+
+        .gear-1 {
+            top: 0;
+            left: 0;
+            animation: spin 4s linear infinite;
+        }
+
+        .gear-2 {
+            bottom: -10px;
+            right: -10px;
+            font-size: 2.5rem !important;
+            color: #4ECDC4 !important;
+            animation: spin-reverse 3s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes spin-reverse {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(-360deg); }
+        }
+
+        /* Tombol Aksi */
+        .btn {
+            background-color: #4ECDC4;
+            color: #000;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 12px 25px;
+            border: 3px solid #000;
+            box-shadow: 4px 4px 0px #000;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+
+        .btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px #000;
+            background-color: #3bc5bc;
+        }
+
+        .btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px #000;
+        }
+
+        /* Responsive */
+        @media(max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            .container { padding: 20px; }
         }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <header>
-        <h1>RANKING SORDER</h1>
-        <p style="font-weight: 600;"> Platform Manajemen Peringkat Akademik Pintar Sederhana </p>
-    </header>
-
-    <div class="control-panel">
-        <div class="input-group">
-            <label><b>1. TEMPLATE</b></label>
-            <button class="btn-download" onclick="downloadTemplate()">📄 Download Excel</button>
-        </div>
-        <div class="input-group">
-            <label><b>2. UPLOAD</b></label>
-            <input type="file" id="inputExcel" accept=".xlsx, .xls">
-        </div>
-        <div class="input-group">
-            <label><b>3. AKSI</b></label>
-            <div style="display: flex; gap: 10px;">
-                <button class="btn-proses" onclick="prosesData()">Proses</button>
-                <button class="btn-cetak" onclick="window.print()">Cetak</button>
+    <div class="container">
+        <!-- Bagian Atas Jendela -->
+        <div class="window-header">
+            <div class="window-title">STATUS: MAINTENANCE</div>
+            <div class="window-dots">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
             </div>
         </div>
+
+        <!-- Konten Utama -->
+        <div class="content">
+            <h1>Mohon Maaf Sistem Sedang Dalam Pengembangan</h1>
+            <p>Kami sedang melakukan pembaruan sistem untuk menghadirkan pengalaman yang lebih baik. Silakan kunjungi kembali nanti.</p>
+
+            <!-- Area Animasi Konstruksi & Gear -->
+            <div class="construction-area">
+                <!-- Helm Proyek & Alat -->
+                <div class="icon-box">
+                    <i class="fa-solid fa-hard-hat"></i>
+                </div>
+                
+                <!-- Gear Berputar -->
+                <div class="gear-container">
+                    <i class="fa-solid fa-gear gear-1"></i>
+                    <i class="fa-solid fa-gear gear-2"></i>
+                </div>
+
+                <!-- Palu / Kunci Inggris -->
+                <div class="icon-box">
+                    <i class="fa-solid fa-hammer"></i>
+                </div>
+            </div>
+
+            <!-- Tombol Refresh -->
+            <a href="window.location.reload();" class="btn" onclick="location.reload(); return false;">
+                <i class="fa-solid fa-rotate-right"></i> Coba Muat Ulang
+            </a>
+        </div>
     </div>
-
-    <div id="output-area">
-        <!-- Tabel akan di-generate di sini -->
-    </div>
-</div>
-
-<!-- Modal Alert Peringatan -->
-<div id="alertModal" class="modal-overlay">
-    <div class="alert-modal">
-        <h3>⚠️ PERINGATAN!</h3>
-        <p style="font-weight: 600;">Silakan pilih dan upload file Excel terlebih dahulu sebelum memproses data!</p>
-        <button onclick="closeAlert()">SAYA MENGERTI</button>
-    </div>
-</div>
-
-<!-- Modal Loading -->
-<div id="loadingModal" class="modal-overlay">
-    <div class="loading-modal">
-        <div class="spinner"></div>
-        <b style="font-size: 1.1rem; text-transform: uppercase;">Memproses Data...</b>
-    </div>
-</div>
-
-<script>
-    function downloadTemplate() {
-        const header = [["Nama", "Nilai"]];
-        const ws = XLSX.utils.aoa_to_sheet(header);
-        const wb = XLSX.utils.book_new();
-        XLSX.utils.book_append_sheet(wb, ws, "Data");
-        XLSX.writeFile(wb, "Template_Ranking.xlsx");
-    }
-
-    function showAlert() {
-        document.getElementById('alertModal').style.display = 'flex';
-    }
-
-    function closeAlert() {
-        document.getElementById('alertModal').style.display = 'none';
-    }
-
-    function prosesData() {
-        const fileInput = document.getElementById('inputExcel');
-        
-        // Peringatan animasi jika file belum diupload
-        if (!fileInput.files[0]) {
-            showAlert();
-            return;
-        }
-
-        // Tampilkan Loading Animation
-        const loadingModal = document.getElementById('loadingModal');
-        loadingModal.style.display = 'flex';
-
-        setTimeout(() => {
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const data = new Uint8Array(e.target.result);
-                const workbook = XLSX.read(data, {type: 'array'});
-                let json = XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]]);
-
-                // Urutkan Nilai Terbesar
-                json.sort((a, b) => (b.Nilai || 0) - (a.Nilai || 0));
-
-                // Deteksi Nilai Sama (Duplicate Values)
-                const valueCounts = {};
-                json.forEach(item => {
-                    const val = item.Nilai || 0;
-                    valueCounts[val] = (valueCounts[val] || 0) + 1;
-                });
-
-                const outputArea = document.getElementById('output-area');
-                outputArea.innerHTML = ""; 
-
-                // Logika Pecah Data: 25 per Halaman (Dapat diatur agar muat cetak A4)
-                const itemsPerPage = 25;
-                for (let i = 0; i < json.length; i += itemsPerPage) {
-                    const chunk = json.slice(i, i + itemsPerPage);
-                    const tableContainer = document.createElement('div');
-                    tableContainer.className = 'table-container';
-                    
-                    // Tambahkan efek page break jika bukan halaman pertama
-                    if (i > 0) {
-                        const pb = document.createElement('div');
-                        pb.className = 'page-break';
-                        outputArea.appendChild(pb);
-                    }
-
-                    let tableHTML = `
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th style="width: 80px">Rank</th>
-                                    <th>Nama Lengkap</th>
-                                    <th style="text-align: right;">Nilai</th>
-                                </tr>
-                            </thead>
-                            <tbody>`;
-
-                    chunk.forEach((item, index) => {
-                        const rank = i + index + 1;
-                        let rankClass = "";
-                        if (rank === 1) rankClass = "rank-1";
-                        else if (rank === 2) rankClass = "rank-2";
-                        else if (rank === 3) rankClass = "rank-3";
-
-                        const currentVal = item.Nilai || 0;
-                        const isDuplicate = valueCounts[currentVal] > 1;
-                        const rowDuplicateClass = isDuplicate ? 'duplicate-val' : '';
-                        const duplicateBadge = isDuplicate ? `<span class="badge-tie">NILAI SAMA</span>` : '';
-
-                        tableHTML += `
-                            <tr class="${rankClass} ${rowDuplicateClass}">
-                                <td><div class="rank-circle">${rank}</div></td>
-                                <td>${item.Nama || "-"}${duplicateBadge}</td>
-                                <td style="text-align: right; color: var(--accent); font-weight: 800;">${currentVal}</td>
-                            </tr>`;
-                    });
-
-                    tableHTML += `</tbody></table>`;
-                    tableContainer.innerHTML = tableHTML;
-                    outputArea.appendChild(tableContainer);
-                }
-
-                // Sembunyikan Loading setelah selesai
-                loadingModal.style.display = 'none';
-            };
-            reader.readAsArrayBuffer(fileInput.files[0]);
-        }, 400); // Simulasi jeda animasi loading
-    }
-</script>
 
 </body>
 </html>
